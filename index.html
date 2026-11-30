@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemedicina e Planos de Saúde - SINDIFAZ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#002868',
+                            orange: '#FF8C37',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-silver-border {
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+        .btn-green-gradient {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+        .btn-green-gradient:hover {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+        }
+    </style>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
+
+    <!-- Top Bar Limpa -->
+    <header class="w-full bg-white shadow-sm py-3.5 px-4 flex justify-center items-center relative z-20">
+        <span class="text-xs font-semibold text-brand-navy tracking-wider uppercase">Portal de Telemedicina • SINDIFAZ</span>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        
+        <!-- ================= TELA 1: CAPA ================= -->
+        <div id="screen-capa" class="w-full max-w-md bg-white rounded-2xl shadow-xl p-6 sm:p-8 text-center transition-all duration-300">
+            
+            <!-- Logo SINDIFAZ (PNG sem fundo) -->
+            <div class="mb-5 flex justify-center">
+                <div class="w-full py-2 flex items-center justify-center">
+                    <img id="logo-preview" src="logo-sindifaz.png" alt="Logo SINDIFAZ - Sindicato dos Servidores do Ministério da Fazenda no Paraná e Santa Catarina" class="w-full max-h-40 sm:max-h-44 object-contain mx-auto" onerror="this.onerror=null; this.src='https://via.placeholder.com/480x160?text=SINDIFAZ';">
+                </div>
+            </div>
+
+            <!-- Subtítulo Institucional Enxuto -->
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider mb-5">
+                Paraná e Santa Catarina • Saúde e Benefícios
+            </p>
+
+            <!-- Título Principal -->
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-1 tracking-tight">
+                Telemedicina
+            </h1>
+            <p class="text-sm text-slate-400 mb-7 font-light">Atendimento 24h • SINDIFAZ</p>
+
+            <!-- Botões de Ação -->
+            <div class="space-y-3 mb-6">
+                <button type="button" onclick="goToPortal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-emerald-600/30 transition-all flex items-center justify-center space-x-2 text-base">
+                    <i class="fa-solid fa-video"></i>
+                    <span>Acessar Telemedicina</span>
+                </button>
+
+                <div class="pt-2">
+                    <p class="text-xs text-slate-400 mb-2 font-medium">Ainda não tem cadastro?</p>
+                    <button type="button" onclick="goToForm()" class="w-full bg-white hover:bg-slate-50 text-brand-navy font-semibold py-3 px-6 rounded-xl border-2 border-brand-navy/20 hover:border-brand-navy transition-all flex items-center justify-center space-x-2 text-sm shadow-sm">
+                        <i class="fa-solid fa-user-plus text-brand-orange"></i>
+                        <span>Novo Cadastro</span>
+                    </button>
+                </div>
+
+                <!-- Logo MedQualiVida abaixo do botão de cadastrar -->
+                <div class="pt-1 flex justify-center">
+                    <img src="logo-medqualivida.png" alt="MedQualiVida" class="h-14 sm:h-16 max-w-[240px] object-contain opacity-90" onerror="this.style.display='none'">
+                </div>
+            </div>
+
+            <!-- SEPARAÇÃO EVIDENTE: SERVIÇO À PARTE (PLANOS DE SAÚDE) -->
+            <div class="pt-5 border-t-2 border-dashed border-slate-300/90 mb-6">
+                <span class="inline-block bg-slate-200/90 text-slate-700 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                    Tambem temos Planos Hospitalares e Ambulatoriais
+                </span>
+
+                <div class="bg-slate-300/75 border border-slate-300/90 rounded-2xl p-4 text-left shadow-2xs">
+                    <div class="flex items-start gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                            <i class="fa-solid fa-hospital-user text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">
+                                Planos de Saúde 
+                            </h3>
+                            <p class="text-[11px] text-slate-500 leading-snug mt-0.5">
+                                Serviço independente da telemedicina: cotações com as melhores operadoras do Brasil.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="abrirPlanosSaude()" class="w-full bg-white hover:bg-emerald-50 text-emerald-950 border-2 border-slate-300 hover:border-emerald-600 font-extrabold py-2.5 px-4 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-solid fa-shield-heart text-emerald-600"></i>
+                        <span>Conheça nossos Planos de Saúde</span>
+                        <i class="fa-solid fa-arrow-right text-emerald-700 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rodapé da Capa -->
+            <footer class="pt-4 border-t border-slate-200/80 flex flex-col items-center justify-center text-[11px] text-slate-400 space-y-2">
+                <a href="#" onclick="abrirWhatsApp(event, 'Olá! Gostaria de falar com a equipe MedQualiVida sobre o SINDIFAZ.')" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold px-3 py-1.5 rounded-full transition">
+                    <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i>
+                    <span>Fale conosco</span>
+                </a>
+                <p>
+                    Desenvolvido por
+                    <a href="https://ws4tech.com.br" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:text-emerald-900 underline decoration-emerald-300 hover:decoration-emerald-700 transition">
+                        ws4tech
+                    </a>
+                </p>
+                <p class="text-[10px] text-slate-400 font-medium">MedQualiVida • Todos os direitos reservados</p>
+            </footer>
+        </div>
+
+        <!-- ================= TELA 2: FORMULÁRIO DE CADASTRO ================= -->
+        <div id="screen-form" class="w-full max-w-xl bg-white rounded-2xl shadow-xl p-6 sm:p-8 hidden transition-all duration-300">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                <button type="button" onclick="goToCapa()" class="text-slate-400 hover:text-brand-navy text-sm font-medium flex items-center space-x-1 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Voltar</span>
+                </button>
+                <h2 class="text-lg font-bold text-brand-navy">Cadastro de Paciente</h2>
+                <div class="w-12"></div>
+            </div>
+
+            <!-- Botão pequeno para mostrar os benefícios atendidos no plano -->
+            <div class="mb-5 flex justify-center">
+                <button type="button" onclick="toggleBenefitsModal(true)" class="inline-flex items-center space-x-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold py-1.5 px-3.5 rounded-full shadow-sm transition">
+                    <i class="fa-solid fa-heart-pulse text-emerald-600"></i>
+                    <span>Ver benefícios do plano</span>
+                </button>
+            </div>
+
+            <form id="cadastro-form" onsubmit="submitForm(event)" class="space-y-4 text-left">
+                
+                <!-- Pergunta Associado -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <label class="block text-sm font-bold text-brand-navy mb-2">
+                        Sou associado ao SINDIFAZ? <span class="text-red-500">*</span>
+                    </label>
+                    <div class="flex space-x-6">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="associado" id="associado_sim" value="Sim" class="text-brand-navy focus:ring-brand-navy" required onchange="handleAssociadoChange()">
+                            <span class="text-sm font-medium text-slate-700">Sim, sou associado</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="associado" id="associado_nao" value="Não" class="text-brand-navy focus:ring-brand-navy" required onchange="handleAssociadoChange()">
+                            <span class="text-sm font-medium text-slate-700">Não sou associado</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- CARD CONDICIONAL: SIM ASSOCIADO -->
+                <div id="card_associado_sim" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-blue-900 space-y-3">
+                    <div class="flex items-start space-x-2">
+                        <i class="fa-solid fa-circle-info text-blue-600 mt-0.5"></i>
+                        <div>
+                            <p class="font-semibold mb-1">Plano para Associados:</p>
+                            <p class="text-blue-800 leading-relaxed">
+                                Mensalidade de <strong>R$ 14,90</strong> descontada em folha de pagamento (Sujeito à disponibilidade de margem. Caso ela seja excedida, o pagamento poderá ser realizado por outras formas, à sua escolha: PIX, boleto ou cartão de crédito.).
+                                <br> <strong>Liberação em até 24h.</strong>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-blue-200/70 space-y-2">
+                        <p class="font-semibold text-blue-900 text-xs">
+                            Escolha a forma de pagamento da mensalidade: <span class="text-red-500">*</span>
+                        </p>
+                        <label class="flex items-start space-x-2 cursor-pointer">
+                            <input type="radio" id="pagamento_folha" name="formaPagamentoAssociado" value="Desconto em folha" class="mt-0.5 text-blue-600 focus:ring-blue-500">
+                            <span class="font-semibold text-blue-900 text-xs">Autorizo o desconto da mensalidade em folha de pagamento.</span>
+                        </label>
+                        <label class="flex items-start space-x-2 cursor-pointer">
+                            <input type="radio" id="pagamento_boleto" name="formaPagamentoAssociado" value="Boleto mensal" class="mt-0.5 text-blue-600 focus:ring-blue-500">
+                            <span class="font-semibold text-blue-900 text-xs">Prefiro boleto mensal.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- CARD CONDICIONAL: NÃO ASSOCIADO (2 OPÇÕES) -->
+                <div id="card_associado_nao" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-950 space-y-4">
+                    <div class="flex items-start space-x-2">
+                        <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+                        <div>
+                            <p class="font-bold text-amber-900 mb-1">Você possui 2 opções para prosseguir:</p>
+                            <p class="text-amber-800 text-xs leading-relaxed">
+                                Escolha como deseja seguir com o seu atendimento de telemedicina:
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Opção 1: Filiado ao sindicato -->
+                    <div class="bg-white border border-amber-200 rounded-xl p-3.5 space-y-2 shadow-2xs">
+                        <p class="font-bold text-brand-navy text-xs sm:text-sm">
+                            1. Filiado ao sindicato (condição para associados)
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Realize sua filiação ao SINDIFAZ para ter acesso às condições exclusivas destinadas aos associados.
+                        </p>
+                        <div class="pt-1">
+                            <a id="association-btn" href="#" target="_blank" class="inline-flex items-center space-x-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition">
+                                <i class="fa-solid fa-user-plus"></i>
+                                <span>&gt; Clique aqui para se associar</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Opção 2: Contratar sem se filiar (R$ 19,90/mês) -->
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5 shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="font-bold text-brand-navy text-xs sm:text-sm">
+                                2. Contratar a telemedicina sem se filiar ao sindicato
+                            </p>
+                            <span class="bg-brand-navy/10 text-brand-navy text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                R$ 19,90 / mês
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Contrate o plano de telemedicina diretamente no valor mensal de <strong>R$ 19,90</strong>, sem necessidade de filiação sindical.
+                        </p>
+                        <div class="pt-1">
+                            <button type="button" id="btn-contratar-sem-filiacao" onclick="selecionarContratacaoSemFiliacao()" class="inline-flex items-center space-x-2 bg-brand-navy hover:bg-blue-900 text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition">
+                                <i class="fa-solid fa-file-signature"></i>
+                                <span>&gt; Quero contratar sem me filiar (R$ 19,90/mês)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOCO DE DADOS PESSOAIS, ENDEREÇO E ENVIO -->
+                <div id="campos-cadastro-associado" class="hidden space-y-4">
+                    <div id="aviso-contratacao-nao-filiado" class="hidden bg-slate-100 border border-slate-300 rounded-xl p-3 text-xs text-slate-700">
+                        <strong class="text-brand-navy">Plano selecionado:</strong> Contratação sem filiação sindical — <strong>R$ 19,90 / mês</strong>. Preencha seus dados abaixo para concluir o cadastro.
+                    </div>
+
+                    <!-- Dados Pessoais -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nome <span class="text-red-500">*</span></label>
+                            <input type="text" id="nome" name="nome" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Sobrenome <span class="text-red-500">*</span></label>
+                            <input type="text" id="sobrenome" name="sobrenome" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">CPF <span class="text-red-500">*</span></label>
+                            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCPF(this)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Data de Nascimento <span class="text-red-500">*</span></label>
+                            <input type="date" id="dataNascimento" name="dataNascimento" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Sexo <span class="text-red-500">*</span></label>
+                            <select id="sexo" name="sexo" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none bg-white">
+                                <option value="">Selecione...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Feminino">Feminino</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">E-mail <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" name="email" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Whatsapp <span class="text-red-500">*</span></label>
+                            <input type="text" id="whatsapp" name="whatsapp" placeholder="(41) 99999-9999" maxlength="15" oninput="mascaraWhatsApp(this)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Endereço -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">CEP <span class="text-red-500">*</span></label>
+                            <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9" onblur="consultarCEP(this.value)" oninput="mascaraCEP(this)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Endereço <span class="text-red-500">*</span></label>
+                            <input type="text" id="endereco" name="endereco" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Número <span class="text-red-500">*</span></label>
+                            <input type="text" id="numero" name="numero" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Complemento</label>
+                            <input type="text" id="complemento" name="complemento" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bairro <span class="text-red-500">*</span></label>
+                            <input type="text" id="bairro" name="bairro" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Cidade <span class="text-red-500">*</span></label>
+                            <input type="text" id="cidade" name="cidade" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Estado <span class="text-red-500">*</span></label>
+                            <input type="text" id="estado" name="estado" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-navy focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Botão Enviar -->
+                    <div class="pt-4">
+                        <button type="submit" id="btn-submit" class="w-full bg-brand-navy hover:bg-blue-900 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 text-base">
+                            <span id="btn-text">Enviar Cadastro</span>
+                            <i id="btn-spinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- ================= TELA 3: SUCESSO / CONCLUSÃO ================= -->
+        <div id="screen-success" class="w-full max-w-md bg-white rounded-2xl shadow-xl p-6 sm:p-8 text-center hidden transition-all duration-300">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-sm">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-brand-navy mb-2">Cadastro Realizado!</h2>
+            <p id="success-message" class="text-sm text-slate-600 mb-6 leading-relaxed">
+                Seus dados foram enviados com sucesso para nossa central. Em breve entraremos em contato.
+            </p>
+
+            <button type="button" onclick="goToCapa()" class="w-full bg-brand-navy hover:bg-blue-900 text-white font-semibold py-3 px-6 rounded-xl transition text-sm">
+                Voltar à Página Inicial
+            </button>
+        </div>
+
+        <!-- ================= NOVA TELA: CONHEÇA NOSSOS PLANOS DE SAÚDE ================= -->
+        <div id="screen-planos-saude" class="w-full max-w-2xl bg-gradient-to-b from-white via-white to-slate-50/95 rounded-3xl card-silver-border p-6 sm:p-8 hidden transition-all duration-300">
+
+            <!-- Cabeçalho -->
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-200/80">
+                <button type="button" onclick="abrirTela('screen-capa')" class="text-slate-500 hover:text-emerald-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Voltar</span>
+                </button>
+                <div class="text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block">Operadoras</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950">Nossos Planos de Saúde</h2>
+                </div>
+                <div class="w-14"></div>
+            </div>
+
+            <!-- Vitrine das 3 Operadoras com Logos -->
+            <div class="mb-5">
+                <p class="text-xs text-slate-500 text-center mb-3">
+                    Trabalhamos com as principais operadoras para você e sua família (PR e SC):
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Logo AMIL -->
+                    <div class="bg-white border-2 border-slate-200/90 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center justify-center shadow-2xs transition">
+                        <div class="h-14 flex items-center justify-center">
+                            <svg viewBox="0 0 180 56" class="h-11 w-auto" role="img" aria-label="Logo Amil">
+                                <rect x="2" y="6" width="176" height="44" rx="10" fill="#EFF6FF"/>
+                                <circle cx="34" cy="28" r="13" fill="#1D4ED8"/>
+                                <path d="M27 29c4-6 10-6 14 0" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <text x="56" y="35" font-family="Arial, sans-serif" font-weight="900" font-size="25" fill="#1E3A8A" letter-spacing="-0.5">amil</text>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-500 mt-1">PR e SC • Parcial ou Total</span>
+                    </div>
+
+                    <!-- Logo MEDSÊNIOR -->
+                    <div class="bg-white border-2 border-slate-200/90 hover:border-emerald-500 rounded-2xl p-4 flex flex-col items-center justify-center shadow-2xs transition">
+                        <div class="h-14 flex items-center justify-center">
+                            <svg viewBox="0 0 210 56" class="h-11 w-auto" role="img" aria-label="Logo MedSênior">
+                                <rect x="2" y="6" width="206" height="44" rx="10" fill="#ECFDF5"/>
+                                <path d="M24 34c0-9 7-15 15-15 4 0 7 2 9 4-4 1-8 5-9 11h-15z" fill="#059669"/>
+                                <circle cx="38" cy="16" r="4" fill="#84CC16"/>
+                                <text x="54" y="34" font-family="Arial, sans-serif" font-weight="800" font-size="19" fill="#065F46">MedSênior</text>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-500 mt-1">Sem Coparticipação • 49+</span>
+                    </div>
+
+                    <!-- Logo SULAMÉRICA -->
+                    <div class="bg-white border-2 border-slate-200/90 hover:border-orange-400 rounded-2xl p-4 flex flex-col items-center justify-center shadow-2xs transition">
+                        <div class="h-14 flex items-center justify-center">
+                            <svg viewBox="0 0 220 56" class="h-11 w-auto" role="img" aria-label="Logo SulAmérica">
+                                <rect x="2" y="6" width="216" height="44" rx="10" fill="#FFF7ED"/>
+                                <polygon points="26,15 39,28 26,41 18,28" fill="#F97316"/>
+                                <polygon points="33,15 44,28 33,41 27,28" fill="#1E3A8A"/>
+                                <text x="50" y="34" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#1E3A8A">SulAmérica</text>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-500 mt-1">Especial 100 & Exec. Pleno</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner Informativo: Aproveitamento / Incorporação de Carência -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-5 text-left flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <div class="text-xs text-amber-950 leading-relaxed">
+                    <p class="font-extrabold text-amber-900">Já possui outro plano de saúde contratado?</p>
+                    <p class="mt-0.5">
+                        A <strong>carência já cumprida no seu plano anterior será incorporada/aproveitada</strong> neste novo plano (mediante análise de portabilidade/congênere).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Botão Principal: Faça sua cotação online -->
+            <div class="mb-5">
+                <button type="button" onclick="abrirFormularioCotacaoSaude()" class="w-full btn-green-gradient text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-700/25 hover:shadow-emerald-700/40 transition-all flex items-center justify-center gap-2.5 text-base">
+                    <i class="fa-solid fa-calculator text-emerald-200"></i>
+                    <span>Faça sua cotação online</span>
+                </button>
+            </div>
+
+            <!-- Bloco de Formulário de Cotação (Enxuto: Idade + CEP + Dependentes) -->
+            <div id="box-cotacao-saude" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5 space-y-4 text-left transition-all">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <h3 class="text-xs sm:text-sm font-extrabold text-emerald-950 uppercase tracking-wide">
+                        <i class="fa-solid fa-sliders text-emerald-600 mr-1"></i> Dados para Cotação por Estado (UF)
+                    </h3>
+                    <span id="badge-uf-cotacao" class="hidden text-[11px] bg-emerald-100 text-emerald-900 font-bold px-2.5 py-0.5 rounded-full">
+                        UF: --
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Idade do Titular -->
+                    <div>
+                        <label for="saude-idade-titular" class="block text-xs font-bold text-slate-700 mb-1">
+                            Digite sua idade (Titular) <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="saude-idade-titular"
+                            min="0"
+                            max="120"
+                            placeholder="Ex.: 52"
+                            oninput="calcularCotacaoPlanosSaude()"
+                            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                        >
+                    </div>
+
+                    <!-- CEP + Busca de Estado (UF) -->
+                    <div>
+                        <label for="saude-cep" class="block text-xs font-bold text-slate-700 mb-1">
+                            Digite seu CEP <span class="text-red-500">*</span>
+                        </label>
+                        <div class="flex gap-2">
+                            <input
+                                type="text"
+                                id="saude-cep"
+                                maxlength="9"
+                                placeholder="80000-000"
+                                oninput="mascaraCEP(this); verificarCEPCotacaoAuto(this.value)"
+                                onblur="consultarCEPCotacaoSaude()"
+                                class="flex-grow px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                            >
+                            <button
+                                type="button"
+                                onclick="consultarCEPCotacaoSaude()"
+                                class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shrink-0"
+                                title="Buscar Estado pelo CEP"
+                            >
+                                <i class="fa-solid fa-location-dot"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status do CEP / Estado encontrado -->
+                <div id="saude-cep-resultado" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-600 flex items-center justify-between gap-2">
+                    <span id="saude-cep-texto">
+                        <i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i>
+                        Informe o CEP para carregar as opções e valores por UF (PR e SC).
+                    </span>
+                </div>
+
+                <!-- Opção de Dependentes -->
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-xs font-extrabold text-emerald-950">Deseja incluir dependentes na cotação?</span>
+                            <span class="text-[11px] text-slate-500">O valor varia conforme a faixa etária de cada dependente.</span>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="adicionarDependenteCotacao()"
+                            class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold px-3 py-1.5 rounded-xl transition"
+                        >
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Adicionar Dependente</span>
+                        </button>
+                    </div>
+
+                    <div id="lista-dependentes-cotacao" class="space-y-2"></div>
+                </div>
+
+                <!-- Checkbox: Já possui outro plano de saúde -->
+                <label class="flex items-start gap-2.5 cursor-pointer select-none bg-emerald-50/70 border border-emerald-200 rounded-xl p-3">
+                    <input type="checkbox" id="saude-possui-plano-anterior" checked class="w-4 h-4 accent-emerald-700 rounded mt-0.5 cursor-pointer">
+                    <span class="text-xs text-emerald-950 leading-snug">
+                        <strong>Já possuo outro plano de saúde ativo</strong> e desejo aproveitar a incorporação de carências no novo contrato.
+                    </span>
+                </label>
+            </div>
+
+            <!-- Resultado da Cotação: Cards individuais com opções por operadora -->
+            <div id="resultado-cotacao-planos" class="hidden space-y-4 mb-6 text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-emerald-950">
+                            Valores Estimados — <span id="titulo-uf-resultado" class="text-emerald-700">Estado (UF)</span>
+                        </h3>
+                        <p id="subtitulo-vidas-resultado" class="text-[11px] text-slate-500">
+                            1 vida • Ajuste coparticipação ou plano diretamente em cada card
+                        </p>
+                    </div>
+
+                    <!-- Botão Comparar Planos (abre Popup) -->
+                    <button
+                        type="button"
+                        onclick="abrirComparativoPlanos()"
+                        class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition"
+                    >
+                        <i class="fa-solid fa-code-compare text-emerald-400"></i>
+                        <span>Comparar Planos</span>
+                    </button>
+                </div>
+
+                <!-- Lista de Cards dos Planos (cada card tem seus próprios controles) -->
+                <div id="cards-planos-container" class="space-y-3.5"></div>
+
+                <!-- Aviso obrigatório abaixo dos valores simulados -->
+                <div class="bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-[11px] text-slate-600 flex items-start gap-2 leading-relaxed">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
+                    <p>
+                        <strong>Atenção:</strong> Os valores apresentados nesta simulação são estimativos e <strong>podem sofrer alteração</strong> de acordo com a tabela oficial vigente da operadora, regras de aceitação, faixa etária exata e condições comerciais no momento da contratação.
+                    </p>
+                </div>
+
+                <!-- Opção de contratação por CNPJ -->
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl px-3.5 py-2.5 text-xs text-emerald-950 flex items-center gap-2">
+                    <i class="fa-solid fa-building text-emerald-700 shrink-0"></i>
+                    <p>
+                        Temos também a opção de contratação por <strong>CNPJ a partir de 3 vidas</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Box de Confirmação de Contratação Selecionada -->
+            <div id="box-contratar-plano-escolhido" class="hidden bg-emerald-950 text-white rounded-2xl p-4 sm:p-5 mb-6 text-left space-y-3 shadow-lg">
+                <div class="flex items-center justify-between border-b border-emerald-800 pb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Plano Selecionado para Contratação
+                    </span>
+                    <button type="button" onclick="document.getElementById('box-contratar-plano-escolhido').classList.add('hidden')" class="text-emerald-300 hover:text-white text-xs">
+                        Fechar
+                    </button>
+                </div>
+                <div id="detalhes-plano-selecionado" class="text-xs sm:text-sm text-emerald-100 space-y-1"></div>
+                <div class="pt-1 flex flex-col sm:flex-row gap-2">
+                    <button type="button" id="btn-enviar-proposta-whats" class="w-full bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Finalizar Contratação via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rodapé da Página de Planos de Saúde com Ícone do WhatsApp no final -->
+            <footer class="mt-4 pt-4 border-t border-slate-200/80 flex flex-col items-center justify-center text-[11px] text-slate-400 space-y-2.5">
+                <a href="#" onclick="abrirWhatsApp(event, 'Olá! Gostaria de cotar um Plano de Saúde (Amil, MedSênior ou SulAmérica) com a MedQualiVida.')" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-full shadow-sm transition text-xs">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Fale com um Consultor no WhatsApp</span>
+                </a>
+                <p>
+                    Desenvolvido por
+                    <a href="https://ws4tech.com.br" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:text-emerald-900 underline decoration-emerald-300 hover:decoration-emerald-700 transition">
+                        ws4tech
+                    </a>
+                </p>
+                <p class="text-[10px] text-slate-400 font-medium">MedQualiVida • Todos os direitos reservados</p>
+            </footer>
+        </div>
+
+    </main>
+
+    <!-- ================= MODAL DE BENEFÍCIOS DO PLANO ================= -->
+    <div id="benefits-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) toggleBenefitsModal(false)">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden">
+            <!-- Cabeçalho Modal -->
+            <div class="bg-brand-navy text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-heart-pulse text-brand-orange"></i>
+                    <h3 class="font-bold text-base">Benefícios Atendidos no Plano</h3>
+                </div>
+                <button type="button" onclick="toggleBenefitsModal(false)" class="text-white/80 hover:text-white p-1 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Conteúdo Rolável -->
+            <div class="p-5 overflow-y-auto space-y-4 text-left text-xs sm:text-sm text-slate-700 leading-relaxed">
+                
+                <!-- Atendimento 24h -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+                    <p class="font-bold text-emerald-900 mb-1.5">
+                        <i class="fa-solid fa-clock text-emerald-600 mr-1"></i> Atendimento 24 horas por 7 dias (Fila sem agendamento):
+                    </p>
+                    <ul class="space-y-1 text-emerald-950 font-medium pl-1">
+                        <li>✔️ Clínico Geral</li>
+                        <li>✔️ Médico da Família</li>
+                        <li>✔️ Pediatra</li>
+                        <li>✔️ Geriatra</li>
+                        <li class="pt-1 text-emerald-800">• Psicólogo e Nutri Orientativo</li>
+                    </ul>
+                </div>
+
+                <!-- Especialidades e Pronto Atendimento Psicológico -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 space-y-1.5 text-blue-950">
+                    <p>
+                        <strong>• Mais de 30 especialidades</strong> mediante agendamento.
+                    </p>
+                    <p>
+                        <strong>• Pronto atendimento psicológico</strong> das <strong>9h às 23h</strong>.
+                    </p>
+                    <p>
+                        <strong>• Emissão de receitas e atestados digitais</strong>, quando cabível, com validade legal.
+                    </p>
+                </div>
+
+                <!-- O que pode ser resolvido -->
+                <div>
+                    <h4 class="font-bold text-brand-navy mb-1.5">O que pode ser resolvido pela telemedicina?</h4>
+                    <p class="text-slate-600 mb-2">
+                        Muitas situações do dia a dia podem ser atendidas de forma rápida e eficaz, como:
+                    </p>
+                    <ul class="space-y-1 text-slate-700 font-medium pl-1">
+                        <li>✔️ Sintomas leves ou iniciais</li>
+                        <li>✔️ Dúvidas médicas</li>
+                        <li>✔️ Orientações de saúde</li>
+                        <li>✔️ Acompanhamento de tratamentos</li>
+                        <li>✔️ Renovação de receitas</li>
+                        <li>✔️ Encaminhamento para especialista quando necessário</li>
+                    </ul>
+                </div>
+
+                <!-- Casos mais complexos -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                    <h4 class="font-bold text-brand-navy mb-1">🔹 E quando o caso é mais complexo?</h4>
+                    <p class="text-slate-600">
+                        A telemedicina também orienta com responsabilidade. Se houver necessidade, o médico encaminha o paciente para exames, especialistas ou atendimento presencial, garantindo que cada situação siga o caminho correto.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Rodapé Modal -->
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button type="button" onclick="toggleBenefitsModal(false)" class="bg-brand-navy hover:bg-blue-900 text-white text-xs font-semibold py-2 px-5 rounded-xl transition">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL POPUP: COMPARAR PLANOS DE SAÚDE ================= -->
+    <div id="modal-comparar-planos" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) fecharComparativoPlanos()">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="bg-emerald-950 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-code-compare text-emerald-400"></i>
+                    <h3 class="font-bold text-sm sm:text-base">Comparativo de Planos de Saúde</h3>
+                </div>
+                <button type="button" onclick="fecharComparativoPlanos()" class="text-emerald-200 hover:text-white p-1 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="conteudo-comparativo-planos" class="p-5 overflow-y-auto text-xs sm:text-sm text-slate-700"></div>
+
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="fecharComparativoPlanos()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold py-2 px-5 rounded-xl transition">
+                    Fechar Comparativo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Principal -->
+    <script>
+        // =====================================================================
+        // CONFIGURAÇÕES INTERNAS - SINDIFAZ (PREENCHA ANTES DE SUBIR)
+        // =====================================================================
+        const CONFIG = {
+            webhookUrl: '', // Cole aqui a URL /exec do Google Apps Script da nova planilha do SINDIFAZ
+            associationUrl: 'https://sindfaz.org.br/filie-se', // Substitua pelo link de filiação do SINDIFAZ
+            portalUrl: 'https://medqualividatelemedicina.lsxmedical.com/',
+            whatsappNumber: '5541997150992' // Substitua pelo número do WhatsApp com DDI + DDD
+        };
+
+        // =====================================================================
+        // TABELAS DE PREÇOS - MEDSÊNIOR (SEM ALTERAÇÃO POR UF), AMIL PR/SC E SULAMÉRICA PR
+        // =====================================================================
+        function obterChaveFaixa(idade) {
+            const i = Number(idade) || 0;
+            if (i <= 18) return '0-18';
+            if (i <= 23) return '19-23';
+            if (i <= 28) return '24-28';
+            if (i <= 33) return '29-33';
+            if (i <= 38) return '34-38';
+            if (i <= 43) return '39-43';
+            if (i <= 48) return '44-48';
+            if (i <= 53) return '49-53';
+            if (i <= 58) return '54-58';
+            return '59 ou +';
+        }
+
+        // 1) MedSênior - Tabela de Vendas (Sem Coparticipação - Não altera por UF)
+        const TABELA_MEDSENIOR = {
+            ans: {
+                pr3: '492.174/22-7',
+                pr4: '492.173/22-9',
+                black: '502.795/25-1',
+                infinite: '504.224/25-1'
+            },
+            nomes: {
+                pr3: 'PR3 Enfermaria',
+                pr4: 'PR4 Apartamento',
+                black: 'Black Apartamento',
+                infinite: 'Infinite Apartamento'
+            },
+            faixas: {
+                '49-53': { pr3: 598.87, pr4: 712.19, black: 1224.01, infinite: 1818.30 },
+                '54-58': { pr3: 718.64, pr4: 854.63, black: 1468.81, infinite: 2181.96 },
+                '59 ou +': { pr3: 941.42, pr4: 1119.57, black: 1924.14, infinite: 2858.37 }
+            }
+        };
+
+        // 2A) Amil PR - Coparticipação Parcial
+        const TABELA_AMIL_PR_PARCIAL = {
+            ans: {
+                bronzeCol: '502.737/25-3',
+                bronzeInd: '502.738/25-1',
+                prataCol: '500.870/24-1',
+                prataInd: '500.871/24-9',
+                ouroCol: '500.433/24-1',
+                ouroInd: '500.432/24-2',
+                platR1: '500.431/24-4',
+                platR2: '500.431/24-4'
+            },
+            nomes: {
+                bronzeCol: 'Bronze PR • Coletivo',
+                bronzeInd: 'Bronze PR • Individual',
+                prataCol: 'Prata PR • Coletivo',
+                prataInd: 'Prata PR • Individual',
+                ouroCol: 'Ouro • Coletivo',
+                ouroInd: 'Ouro • Individual',
+                platR1: 'Platinum R1 • Individual',
+                platR2: 'Platinum R2 • Individual'
+            },
+            faixas: {
+                '0-18':    { bronzeCol: 327.41, bronzeInd: 363.43, prataCol: 491.51, prataInd: 545.56, ouroCol: 558.89,  ouroInd: 620.38,  platR1: 722.09,  platR2: 729.28 },
+                '19-23':   { bronzeCol: 444.62, bronzeInd: 493.55, prataCol: 575.04, prataInd: 638.29, ouroCol: 653.90,  ouroInd: 725.83,  platR1: 844.84,  platR2: 853.25 },
+                '24-28':   { bronzeCol: 521.94, bronzeInd: 579.37, prataCol: 701.54, prataInd: 778.70, ouroCol: 797.77,  ouroInd: 885.53,  platR1: 1030.69, platR2: 1040.96 },
+                '29-33':   { bronzeCol: 521.94, bronzeInd: 579.37, prataCol: 841.85, prataInd: 934.45, ouroCol: 957.30,  ouroInd: 1062.62, platR1: 1236.85, platR2: 1249.16 },
+                '34-38':   { bronzeCol: 521.94, bronzeInd: 579.37, prataCol: 883.96, prataInd: 981.18, ouroCol: 1005.18, ouroInd: 1115.76, platR1: 1298.70, platR2: 1311.62 },
+                '39-43':   { bronzeCol: 583.01, bronzeInd: 647.17, prataCol: 972.34, prataInd: 1079.30, ouroCol: 1105.70, ouroInd: 1227.32, platR1: 1428.58, platR2: 1442.78 },
+                '44-48':   { bronzeCol: 805.12, bronzeInd: 893.74, prataCol: 1215.43, prataInd: 1349.14, ouroCol: 1382.12, ouroInd: 1534.15, platR1: 1785.72, platR2: 1803.49 },
+                '49-53':   { bronzeCol: 961.32, bronzeInd: 1067.11, prataCol: 1336.98, prataInd: 1484.03, ouroCol: 1520.34, ouroInd: 1687.57, platR1: 1964.29, platR2: 1983.84 },
+                '54-58':   { bronzeCol: 1382.39, bronzeInd: 1534.52, prataCol: 1671.22, prataInd: 1855.03, ouroCol: 1900.40, ouroInd: 2109.46, platR1: 2455.37, platR2: 2479.80 },
+                '59 ou +': { bronzeCol: 1960.22, bronzeInd: 2175.94, prataCol: 2924.62, prataInd: 3246.31, ouroCol: 3325.73, ouroInd: 3691.56, platR1: 4296.89, platR2: 4339.67 }
+            }
+        };
+
+        // 2B) Amil PR - Coparticipação Total
+        const TABELA_AMIL_PR_TOTAL = {
+            faixas: {
+                '0-18':    { bronzeCol: 245.57,  bronzeInd: 272.58,  prataCol: 368.63,  prataInd: 409.18,  ouroCol: 419.17,  ouroInd: 465.29,  platR1: 541.60,  platR2: 546.96 },
+                '19-23':   { bronzeCol: 333.47,  bronzeInd: 370.18,  prataCol: 431.29,  prataInd: 478.74,  ouroCol: 490.42,  ouroInd: 544.38,  platR1: 633.65,  platR2: 639.95 },
+                '24-28':   { bronzeCol: 391.46,  bronzeInd: 434.57,  prataCol: 526.16,  prataInd: 584.06,  ouroCol: 598.32,  ouroInd: 664.13,  platR1: 773.06,  platR2: 780.74 },
+                '29-33':   { bronzeCol: 391.46,  bronzeInd: 434.57,  prataCol: 631.40,  prataInd: 700.88,  ouroCol: 717.98,  ouroInd: 796.98,  platR1: 927.66,  platR2: 936.89 },
+                '34-38':   { bronzeCol: 391.46,  bronzeInd: 434.57,  prataCol: 662.95,  prataInd: 735.91,  ouroCol: 753.88,  ouroInd: 836.83,  platR1: 974.04,  platR2: 983.71 },
+                '39-43':   { bronzeCol: 437.21,  bronzeInd: 485.47,  prataCol: 729.26,  prataInd: 809.52,  ouroCol: 829.26,  ouroInd: 920.52,  platR1: 1071.44, platR2: 1082.10 },
+                '44-48':   { bronzeCol: 603.80,  bronzeInd: 670.42,  prataCol: 911.59,  prataInd: 1011.89, ouroCol: 1036.58, ouroInd: 1150.64, platR1: 1339.30, platR2: 1352.62 },
+                '49-53':   { bronzeCol: 720.89,  bronzeInd: 800.44,  prataCol: 1002.76, prataInd: 1113.07, ouroCol: 1140.24, ouroInd: 1265.70, platR1: 1473.23, platR2: 1487.89 },
+                '54-58':   { bronzeCol: 1036.70, bronzeInd: 1151.02, prataCol: 1253.44, prataInd: 1391.33, ouroCol: 1425.31, ouroInd: 1582.14, platR1: 1841.56, platR2: 1859.87 },
+                '59 ou +': { bronzeCol: 1470.02, bronzeInd: 1632.17, prataCol: 2193.52, prataInd: 2434.86, ouroCol: 2494.28, ouroInd: 2768.72, platR1: 3222.72, platR2: 3254.75 }
+            }
+        };
+
+        // 2C) Amil SC - Prata SC (Estadual) - Coparticipação Parcial e Coparticipação Total
+        const TABELA_AMIL_SC = {
+            ans: {
+                prataCol: '505.086/25-3',
+                prataInd: '505.087/25-1'
+            },
+            nomes: {
+                prataCol: 'Prata SC • Coletivo',
+                prataInd: 'Prata SC • Individual'
+            },
+            parcial: {
+                '0-18':    { prataCol: 525.60,  prataInd: 583.43 },
+                '19-23':   { prataCol: 614.95,  prataInd: 682.61 },
+                '24-28':   { prataCol: 750.24,  prataInd: 832.79 },
+                '29-33':   { prataCol: 900.28,  prataInd: 999.35 },
+                '34-38':   { prataCol: 945.29,  prataInd: 1049.30 },
+                '39-43':   { prataCol: 1039.84, prataInd: 1154.23 },
+                '44-48':   { prataCol: 1299.79, prataInd: 1442.80 },
+                '49-53':   { prataCol: 1429.78, prataInd: 1587.07 },
+                '54-58':   { prataCol: 1787.22, prataInd: 1983.85 },
+                '59 ou +': { prataCol: 3127.63, prataInd: 3471.74 }
+            },
+            total: {
+                '0-18':    { prataCol: 394.22,  prataInd: 437.57 },
+                '19-23':   { prataCol: 461.23,  prataInd: 511.97 },
+                '24-28':   { prataCol: 562.70,  prataInd: 624.60 },
+                '29-33':   { prataCol: 675.23,  prataInd: 749.52 },
+                '34-38':   { prataCol: 709.00,  prataInd: 787.00 },
+                '39-43':   { prataCol: 779.89,  prataInd: 865.69 },
+                '44-48':   { prataCol: 974.87,  prataInd: 1082.12 },
+                '49-53':   { prataCol: 1072.37, prataInd: 1190.34 },
+                '54-58':   { prataCol: 1340.46, prataInd: 1487.93 },
+                '59 ou +': { prataCol: 2345.81, prataInd: 2603.87 }
+            }
+        };
+
+        // 3) SulAmérica PR - Com Coparticipação (Adesão Trad.23)
+        const TABELA_SULAMERICA_PR = {
+            ans: {
+                especial100: '495.741/23-5',
+                executivoPleno: '495.734/23-2 / 507.074/25-1'
+            },
+            ate2: {
+                especial100: {
+                    '0-18': 459.06, '19-23': 483.22, '24-28': 665.49, '29-33': 722.85, '34-38': 814.85,
+                    '39-43': 889.00, '44-48': 984.03, '49-53': 1124.45, '54-58': 1382.97, '59 ou +': 2754.17
+                },
+                executivoPleno: {
+                    '0-18': 382.55, '19-23': 402.68, '24-28': 554.57, '29-33': 602.37, '34-38': 679.04,
+                    '39-43': 740.83, '44-48': 820.03, '49-53': 937.04, '54-58': 1152.47, '59 ou +': 2295.14
+                }
+            },
+            mais2: {
+                especial100: {
+                    '0-18': 1216.80, '19-23': 1675.77, '24-28': 1820.22, '29-33': 2159.87, '34-38': 2356.43,
+                    '39-43': 2608.33, '44-48': 2980.54, '49-53': 3665.76, '54-58': 4564.24, '59 ou +': 7300.32
+                },
+                executivoPleno: {
+                    '0-18': 1014.00, '19-23': 1396.47, '24-28': 1516.85, '29-33': 1799.89, '34-38': 1963.69,
+                    '39-43': 2173.61, '44-48': 2483.78, '49-53': 3054.80, '54-58': 3803.53, '59 ou +': 6083.60
+                }
+            }
+        };
+
+        let querContratarSemFiliacao = false;
+        let estadoCotacaoAtual = {
+            uf: '',
+            cidade: '',
+            dependentes: [],
+            ultimaCotacao: [],
+            opcoesPorPlano: {
+                medsenior: { linha: 'pr4' },                         // 'pr3' | 'pr4' | 'black' | 'infinite' (sempre sem coparticipação)
+                amil: { coparticipacao: 'parcial', linha: 'prataInd' }, // 'parcial' | 'total'
+                sulamerica: { linha: 'executivoPleno' }              // 'especial100' | 'executivoPleno' (sempre com coparticipação)
+            }
+        };
+
+        document.getElementById('association-btn').href = CONFIG.associationUrl;
+
+        function abrirTela(screenId) {
+            const screens = ['screen-capa', 'screen-form', 'screen-success', 'screen-planos-saude'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (id === screenId) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function toggleBenefitsModal(show) {
+            const modal = document.getElementById('benefits-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function goToPortal() {
+            window.open(CONFIG.portalUrl, '_blank');
+        }
+
+        function goToForm() {
+            abrirTela('screen-form');
+            querContratarSemFiliacao = false;
+            document.getElementById('aviso-contratacao-nao-filiado').classList.add('hidden');
+            setCadastroFieldsState(false);
+        }
+
+        function goToCapa() {
+            document.getElementById('cadastro-form').reset();
+            document.getElementById('card_associado_sim').classList.add('hidden');
+            document.getElementById('card_associado_nao').classList.add('hidden');
+            document.getElementById('aviso-contratacao-nao-filiado').classList.add('hidden');
+            querContratarSemFiliacao = false;
+            setCadastroFieldsState(false);
+            abrirTela('screen-capa');
+        }
+
+        function abrirPlanosSaude() {
+            abrirTela('screen-planos-saude');
+        }
+
+        function abrirWhatsApp(event, mensagem) {
+            if (event) event.preventDefault();
+            const texto = encodeURIComponent(mensagem || 'Olá! Gostaria de falar com a equipe MedQualiVida.');
+            window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${texto}`, '_blank');
+        }
+
+        function setCadastroFieldsState(visible) {
+            const camposContainer = document.getElementById('campos-cadastro-associado');
+            const requiredIds = [
+                'nome', 'sobrenome', 'cpf', 'dataNascimento', 'sexo',
+                'email', 'whatsapp', 'cep', 'endereco', 'numero',
+                'bairro', 'cidade', 'estado'
+            ];
+
+            if (visible) {
+                camposContainer.classList.remove('hidden');
+                requiredIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.required = true;
+                });
+            } else {
+                camposContainer.classList.add('hidden');
+                requiredIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.required = false;
+                });
+            }
+        }
+
+        function selecionarContratacaoSemFiliacao() {
+            querContratarSemFiliacao = true;
+            document.getElementById('aviso-contratacao-nao-filiado').classList.remove('hidden');
+            setCadastroFieldsState(true);
+            document.getElementById('nome').focus();
+        }
+
+        function handleAssociadoChange() {
+            const radioSim = document.getElementById('associado_sim');
+            const radioNao = document.getElementById('associado_nao');
+            const cardSim = document.getElementById('card_associado_sim');
+            const cardNao = document.getElementById('card_associado_nao');
+            const pagamentoRadios = document.querySelectorAll('input[name="formaPagamentoAssociado"]');
+            const avisoNaoFiliado = document.getElementById('aviso-contratacao-nao-filiado');
+
+            if (radioSim.checked) {
+                querContratarSemFiliacao = false;
+                avisoNaoFiliado.classList.add('hidden');
+                cardSim.classList.remove('hidden');
+                cardNao.classList.add('hidden');
+                pagamentoRadios.forEach(radio => { radio.required = true; });
+                setCadastroFieldsState(true);
+            } else if (radioNao.checked) {
+                querContratarSemFiliacao = false;
+                avisoNaoFiliado.classList.add('hidden');
+                cardNao.classList.remove('hidden');
+                cardSim.classList.add('hidden');
+                pagamentoRadios.forEach(radio => {
+                    radio.required = false;
+                    radio.checked = false;
+                });
+                setCadastroFieldsState(false);
+            }
+        }
+
+        // Máscaras
+        function mascaraCPF(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            input.value = v;
+        }
+
+        function mascaraWhatsApp(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            if (v.length > 10) {
+                v = v.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (v.length > 5) {
+                v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (v.length > 2) {
+                v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else {
+                v = v.replace(/^(\d*)/, '($1');
+            }
+            input.value = v;
+        }
+
+        function mascaraCEP(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 8) v = v.slice(0, 8);
+            v = v.replace(/^(\d{5})(\d)/, '$1-$2');
+            input.value = v;
+        }
+
+        // Consulta ViaCEP (Cadastro)
+        async function consultarCEP(cep) {
+            cep = cep.replace(/\D/g, '');
+            if (cep.length !== 8) return;
+            try {
+                let res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                let data = await res.json();
+                if (!data.erro) {
+                    document.getElementById('endereco').value = data.logradouro || '';
+                    document.getElementById('bairro').value = data.bairro || '';
+                    document.getElementById('cidade').value = data.localidade || '';
+                    document.getElementById('estado').value = data.uf || '';
+                    document.getElementById('numero').focus();
+                }
+            } catch (e) {
+                console.error('Erro ao buscar CEP:', e);
+            }
+        }
+
+        // =====================================================================
+        // LÓGICA DE PLANOS DE SAÚDE COM OPÇÕES INDIVIDUAIS DENTRO DE CADA CARD
+        // =====================================================================
+        function abrirFormularioCotacaoSaude() {
+            const box = document.getElementById('box-cotacao-saude');
+            box.classList.remove('hidden');
+            document.getElementById('saude-idade-titular').focus();
+            calcularCotacaoPlanosSaude();
+        }
+
+        function verificarCEPCotacaoAuto(valor) {
+            const digitos = (valor || '').replace(/\D/g, '');
+            if (digitos.length === 8) {
+                consultarCEPCotacaoSaude();
+            }
+        }
+
+        async function consultarCEPCotacaoSaude() {
+            const cepInput = document.getElementById('saude-cep');
+            const cepTexto = document.getElementById('saude-cep-texto');
+            const badgeUf = document.getElementById('badge-uf-cotacao');
+            const cepLimpo = (cepInput.value || '').replace(/\D/g, '');
+
+            if (cepLimpo.length !== 8) return;
+
+            cepTexto.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-emerald-600 mr-1"></i> Consultando Estado (UF) pelo CEP...';
+
+            try {
+                const res = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+                const data = await res.json();
+                if (data.erro) {
+                    estadoCotacaoAtual.uf = '';
+                    estadoCotacaoAtual.cidade = '';
+                    badgeUf.classList.add('hidden');
+                    cepTexto.innerHTML = '<i class="fa-solid fa-circle-exclamation text-amber-600 mr-1"></i> CEP não encontrado. Verifique e tente novamente.';
+                    calcularCotacaoPlanosSaude();
+                    return;
+                }
+
+                estadoCotacaoAtual.uf = (data.uf || '').toUpperCase();
+                estadoCotacaoAtual.cidade = data.localidade || '';
+                badgeUf.textContent = `UF: ${estadoCotacaoAtual.uf}`;
+                badgeUf.classList.remove('hidden');
+
+                if (estadoCotacaoAtual.uf === 'SC') {
+                    cepTexto.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>${estadoCotacaoAtual.cidade} - SC</strong>: tabela Prata SC (Parcial e Total) carregada para a Amil; MedSênior mantém tabela única.`;
+                } else if (estadoCotacaoAtual.uf === 'PR') {
+                    cepTexto.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>${estadoCotacaoAtual.cidade} - PR</strong>: tabelas PR carregadas para Amil PR e SulAmérica PR; MedSênior mantém tabela única.`;
+                } else {
+                    cepTexto.innerHTML = `<i class="fa-solid fa-circle-info text-blue-600 mr-1"></i> Localidade: <strong>${estadoCotacaoAtual.cidade} - ${estadoCotacaoAtual.uf}</strong>.`;
+                }
+                calcularCotacaoPlanosSaude();
+            } catch (err) {
+                console.error('Erro ao consultar CEP na cotação:', err);
+                cepTexto.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i> Não foi possível consultar o CEP agora.';
+            }
+        }
+
+        function atualizarOpcaoCardPlano(operadoraKey, campo, valor) {
+            if (!estadoCotacaoAtual.opcoesPorPlano[operadoraKey]) return;
+            estadoCotacaoAtual.opcoesPorPlano[operadoraKey][campo] = valor;
+            calcularCotacaoPlanosSaude();
+        }
+
+        function adicionarDependenteCotacao() {
+            const id = Date.now() + Math.floor(Math.random() * 1000);
+            estadoCotacaoAtual.dependentes.push({ id, parentesco: 'Dependente', idade: 52 });
+            renderizarDependentesCotacao();
+            calcularCotacaoPlanosSaude();
+        }
+
+        function removerDependenteCotacao(id) {
+            estadoCotacaoAtual.dependentes = estadoCotacaoAtual.dependentes.filter(dep => dep.id !== id);
+            renderizarDependentesCotacao();
+            calcularCotacaoPlanosSaude();
+        }
+
+        function atualizarDependenteCotacao(id, campo, valor) {
+            const dep = estadoCotacaoAtual.dependentes.find(item => item.id === id);
+            if (!dep) return;
+            if (campo === 'idade') {
+                dep.idade = Math.max(0, Math.min(120, parseInt(valor || '0', 10)));
+            } else {
+                dep.parentesco = valor;
+            }
+            calcularCotacaoPlanosSaude();
+        }
+
+        function renderizarDependentesCotacao() {
+            const container = document.getElementById('lista-dependentes-cotacao');
+            if (!container) return;
+
+            if (estadoCotacaoAtual.dependentes.length === 0) {
+                container.innerHTML = '<p class="text-[11px] text-slate-400">Nenhum dependente adicionado.</p>';
+                return;
+            }
+
+            container.innerHTML = estadoCotacaoAtual.dependentes.map((dep, idx) => `
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                    <span class="text-xs font-bold text-slate-600 shrink-0">#${idx + 1}</span>
+                    <select
+                        onchange="atualizarDependenteCotacao(${dep.id}, 'parentesco', this.value)"
+                        class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700"
+                    >
+                        <option value="Cônjuge" ${dep.parentesco === 'Cônjuge' ? 'selected' : ''}>Cônjuge</option>
+                        <option value="Filho(a)" ${dep.parentesco === 'Filho(a)' ? 'selected' : ''}>Filho(a)</option>
+                        <option value="Dependente" ${dep.parentesco === 'Dependente' ? 'selected' : ''}>Dependente</option>
+                    </select>
+                    <input
+                        type="number"
+                        min="0"
+                        max="120"
+                        value="${dep.idade}"
+                        placeholder="Idade"
+                        oninput="atualizarDependenteCotacao(${dep.id}, 'idade', this.value)"
+                        class="w-24 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800"
+                    >
+                    <span class="text-[11px] text-slate-500">anos</span>
+                    <button
+                        type="button"
+                        onclick="removerDependenteCotacao(${dep.id})"
+                        class="ml-auto text-red-500 hover:text-red-700 text-xs font-bold px-2 py-1"
+                        title="Remover dependente"
+                    >
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function formatarMoedaBRL(valor) {
+            return Number(valor || 0).toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        // MedSênior não altera valores por UF
+        function valorMedSeniorPorIdade(idade, linhaKey) {
+            const i = Number(idade) || 0;
+            let faixaKey = '49-53';
+            let notaFaixa = '';
+
+            if (i < 49) {
+                faixaKey = '49-53';
+                notaFaixa = 'Tabela oficial a partir de 49 anos (simulado na faixa inicial 49–53)';
+            } else if (i <= 53) {
+                faixaKey = '49-53';
+            } else if (i <= 58) {
+                faixaKey = '54-58';
+            } else {
+                faixaKey = '59 ou +';
+            }
+
+            const valoresFaixa = TABELA_MEDSENIOR.faixas[faixaKey];
+            const valor = valoresFaixa[linhaKey] || valoresFaixa.pr4;
+            const nomePlano = TABELA_MEDSENIOR.nomes[linhaKey] || 'PR4 Apartamento';
+            const registroAns = TABELA_MEDSENIOR.ans[linhaKey] || TABELA_MEDSENIOR.ans.pr4;
+
+            return {
+                valor,
+                planoNome: `${nomePlano} (ANS ${registroAns})`,
+                nomeCurto: nomePlano,
+                notaFaixa
+            };
+        }
+
+        function valorAmilPorIdadeEUF(idade, uf, coparticipacao, linhaKey) {
+            const faixa = obterChaveFaixa(idade);
+            const ehSC = (uf || '').toUpperCase() === 'SC';
+
+            if (ehSC) {
+                const blocoSC = coparticipacao === 'total' ? TABELA_AMIL_SC.total : TABELA_AMIL_SC.parcial;
+                const rowSC = blocoSC[faixa];
+                const usaColetivo = linhaKey.endsWith('Col');
+                const chaveSC = usaColetivo ? 'prataCol' : 'prataInd';
+                const nomeSC = usaColetivo ? TABELA_AMIL_SC.nomes.prataCol : TABELA_AMIL_SC.nomes.prataInd;
+                const ansSC = usaColetivo ? TABELA_AMIL_SC.ans.prataCol : TABELA_AMIL_SC.ans.prataInd;
+
+                return {
+                    valor: rowSC[chaveSC],
+                    planoNome: `${nomeSC} (ANS ${ansSC})`,
+                    nomeCurto: nomeSC,
+                    ufLabel: 'SC'
+                };
+            }
+
+            const tabelaPR = coparticipacao === 'total' ? TABELA_AMIL_PR_TOTAL.faixas : TABELA_AMIL_PR_PARCIAL.faixas;
+            const rowPR = tabelaPR[faixa];
+            const valor = rowPR[linhaKey] || rowPR.prataInd;
+            const nomePlano = TABELA_AMIL_PR_PARCIAL.nomes[linhaKey] || 'Prata PR • Individual';
+            const registroAns = TABELA_AMIL_PR_PARCIAL.ans[linhaKey] || TABELA_AMIL_PR_PARCIAL.ans.prataInd;
+
+            return {
+                valor,
+                planoNome: `${nomePlano} (ANS ${registroAns})`,
+                nomeCurto: nomePlano,
+                ufLabel: 'PR'
+            };
+        }
+
+        function valorSulAmericaPRPorIdade(idade, grupoVidas, linhaKey) {
+            const faixa = obterChaveFaixa(idade);
+            const bloco = grupoVidas === 'mais2' ? TABELA_SULAMERICA_PR.mais2 : TABELA_SULAMERICA_PR.ate2;
+            if (linhaKey === 'especial100') {
+                return {
+                    valor: bloco.especial100[faixa],
+                    planoNome: `Especial 100 (ANS ${TABELA_SULAMERICA_PR.ans.especial100})`,
+                    nomeCurto: 'Especial 100 • Nacional'
+                };
+            }
+            return {
+                valor: bloco.executivoPleno[faixa],
+                planoNome: `Executivo Pleno (ANS ${TABELA_SULAMERICA_PR.ans.executivoPleno})`,
+                nomeCurto: 'Executivo Pleno • Nacional'
+            };
+        }
+
+        function calcularCotacaoPlanosSaude() {
+            const idadeTitularRaw = document.getElementById('saude-idade-titular').value;
+            const resultadoBox = document.getElementById('resultado-cotacao-planos');
+            const cardsContainer = document.getElementById('cards-planos-container');
+
+            if (idadeTitularRaw === '' || Number(idadeTitularRaw) < 0) {
+                resultadoBox.classList.add('hidden');
+                return;
+            }
+
+            const idadeTitular = Number(idadeTitularRaw);
+            const uf = (estadoCotacaoAtual.uf || 'PR').toUpperCase();
+            const opMed = estadoCotacaoAtual.opcoesPorPlano.medsenior;
+            const opAmil = estadoCotacaoAtual.opcoesPorPlano.amil;
+            const opSul = estadoCotacaoAtual.opcoesPorPlano.sulamerica;
+
+            const vidas = [
+                { tipo: 'Titular', idade: idadeTitular },
+                ...estadoCotacaoAtual.dependentes.map((d, idx) => ({
+                    tipo: `${d.parentesco} #${idx + 1}`,
+                    idade: Number(d.idade) || 0
+                }))
+            ];
+
+            const totalVidas = vidas.length;
+            const grupoSulAmerica = totalVidas >= 3 ? 'mais2' : 'ate2';
+
+            // 1. MedSênior (sem coparticipação e sem alteração por UF)
+            const medSeniorVidas = vidas.map(v => valorMedSeniorPorIdade(v.idade, opMed.linha));
+            const totalMedSenior = medSeniorVidas.reduce((acc, item) => acc + item.valor, 0);
+            const avisoIdadeMedSenior = medSeniorVidas.find(item => item.notaFaixa !== '')?.notaFaixa || '';
+
+            // 2. Amil (PR ou SC conforme CEP, com Coparticipação Parcial ou Total escolhida no card)
+            const amilVidas = vidas.map(v => valorAmilPorIdadeEUF(v.idade, uf, opAmil.coparticipacao, opAmil.linha));
+            const totalAmil = amilVidas.reduce((acc, item) => acc + item.valor, 0);
+            const rotuloCopartAmil = opAmil.coparticipacao === 'total' ? 'Coparticipação Total' : 'Coparticipação Parcial';
+            const ufAmilLabel = amilVidas[0].ufLabel;
+
+            // 3. SulAmérica PR (Com coparticipação)
+            const sulVidas = vidas.map(v => valorSulAmericaPRPorIdade(v.idade, grupoSulAmerica, opSul.linha));
+            const totalSulAmerica = sulVidas.reduce((acc, item) => acc + item.valor, 0);
+            const rotuloGrupoSul = grupoSulAmerica === 'mais2' ? 'Titular + 2 ou Mais Dep.' : 'Titular ou +1 Dep.';
+
+            const cotacoes = [
+                {
+                    id: 'medsenior',
+                    operadora: 'MedSênior',
+                    coparticipacaoLabel: 'Sem coparticipação',
+                    linha: medSeniorVidas[0].planoNome,
+                    acomodacao: medSeniorVidas[0].nomeCurto,
+                    abrangencia: 'Tabela única (não varia por UF)',
+                    carencia: 'Aproveitamento de carência',
+                    valorEstimado: totalMedSenior
+                },
+                {
+                    id: 'amil',
+                    operadora: `Amil (${ufAmilLabel})`,
+                    coparticipacaoLabel: rotuloCopartAmil,
+                    linha: `${amilVidas[0].planoNome} • ${rotuloCopartAmil}`,
+                    acomodacao: amilVidas[0].nomeCurto,
+                    abrangencia: ufAmilLabel === 'SC' ? 'Estadual SC' : 'Grupo de Municípios / Estados (PR)',
+                    carencia: 'Aproveitamento de carência',
+                    valorEstimado: totalAmil
+                },
+                {
+                    id: 'sulamerica_pr',
+                    operadora: 'SulAmérica (PR)',
+                    coparticipacaoLabel: 'Com coparticipação',
+                    linha: `${sulVidas[0].planoNome} • ${rotuloGrupoSul}`,
+                    acomodacao: sulVidas[0].nomeCurto,
+                    abrangencia: 'Nacional (Adesão Trad.23)',
+                    carencia: 'Aproveitamento de carência',
+                    valorEstimado: totalSulAmerica
+                }
+            ];
+
+            estadoCotacaoAtual.ultimaCotacao = cotacoes;
+
+            document.getElementById('titulo-uf-resultado').textContent = estadoCotacaoAtual.uf
+                ? `${estadoCotacaoAtual.cidade ? estadoCotacaoAtual.cidade + ' - ' : ''}${estadoCotacaoAtual.uf}`
+                : 'Paraná (PR)';
+
+            document.getElementById('subtitulo-vidas-resultado').textContent =
+                `${totalVidas} ${totalVidas === 1 ? 'vida' : 'vidas'} • Selecione coparticipação e plano diretamente em cada card`;
+
+            const opcoesSelectAmil = ufAmilLabel === 'SC'
+                ? `
+                    <option value="prataCol" ${opAmil.linha.endsWith('Col') ? 'selected' : ''}>Prata SC • Coletivo</option>
+                    <option value="prataInd" ${!opAmil.linha.endsWith('Col') ? 'selected' : ''}>Prata SC • Individual</option>
+                `
+                : `
+                    <option value="bronzeCol" ${opAmil.linha === 'bronzeCol' ? 'selected' : ''}>Bronze PR • Coletivo</option>
+                    <option value="bronzeInd" ${opAmil.linha === 'bronzeInd' ? 'selected' : ''}>Bronze PR • Individual</option>
+                    <option value="prataCol" ${opAmil.linha === 'prataCol' ? 'selected' : ''}>Prata PR • Coletivo</option>
+                    <option value="prataInd" ${opAmil.linha === 'prataInd' ? 'selected' : ''}>Prata PR • Individual</option>
+                    <option value="ouroCol" ${opAmil.linha === 'ouroCol' ? 'selected' : ''}>Ouro • Coletivo</option>
+                    <option value="ouroInd" ${opAmil.linha === 'ouroInd' ? 'selected' : ''}>Ouro • Individual</option>
+                    <option value="platR1" ${opAmil.linha === 'platR1' ? 'selected' : ''}>Platinum R1 • Individual</option>
+                    <option value="platR2" ${opAmil.linha === 'platR2' ? 'selected' : ''}>Platinum R2 • Individual</option>
+                `;
+
+            cardsContainer.innerHTML = `
+                <!-- CARD 1: MEDSÊNIOR (SEM COPARTICIPAÇÃO E SEM VARIAÇÃO POR UF) -->
+                <div class="bg-white border-2 border-emerald-200 hover:border-emerald-500 rounded-2xl p-4 shadow-2xs transition space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-sm font-extrabold text-slate-900">MedSênior</span>
+                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+                                    <i class="fa-solid fa-check-circle mr-1"></i> Sem coparticipação
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600">${medSeniorVidas[0].planoNome}</p>
+                            ${avisoIdadeMedSenior ? `<p class="text-[11px] text-amber-700 font-semibold"><i class="fa-solid fa-circle-info mr-1"></i> ${avisoIdadeMedSenior}</p>` : ''}
+                        </div>
+
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-100 shrink-0">
+                            <div class="text-left sm:text-right">
+                                <span class="block text-[10px] uppercase font-bold text-slate-400">Valor / mês</span>
+                                <span class="text-base sm:text-lg font-extrabold text-emerald-800">${formatarMoedaBRL(totalMedSenior)}</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="selecionarPlanoContratacao('medsenior')"
+                                class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition"
+                            >
+                                Contrate
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controles próprios da MedSênior -->
+                    <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/80 rounded-xl p-2.5">
+                        <span class="text-[11px] font-bold text-slate-600">Plano / Acomodação:</span>
+                        <select
+                            onchange="atualizarOpcaoCardPlano('medsenior', 'linha', this.value)"
+                            class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                        >
+                            <option value="pr3" ${opMed.linha === 'pr3' ? 'selected' : ''}>PR3 • Enfermaria</option>
+                            <option value="pr4" ${opMed.linha === 'pr4' ? 'selected' : ''}>PR4 • Apartamento</option>
+                            <option value="black" ${opMed.linha === 'black' ? 'selected' : ''}>Black • Apartamento</option>
+                            <option value="infinite" ${opMed.linha === 'infinite' ? 'selected' : ''}>Infinite • Apartamento</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- CARD 2: AMIL (PR OU SC, COPARTICIPAÇÃO PARCIAL OU TOTAL) -->
+                <div class="bg-white border-2 border-blue-200 hover:border-blue-400 rounded-2xl p-4 shadow-2xs transition space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-sm font-extrabold text-slate-900">Amil (${ufAmilLabel})</span>
+                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">
+                                    ${rotuloCopartAmil}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600">${amilVidas[0].planoNome}</p>
+                            <p class="text-[11px] text-emerald-700 font-semibold">
+                                <i class="fa-solid fa-shield-check mr-1"></i> Aproveitamento de carência
+                            </p>
+                        </div>
+
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-100 shrink-0">
+                            <div class="text-left sm:text-right">
+                                <span class="block text-[10px] uppercase font-bold text-slate-400">Valor / mês</span>
+                                <span class="text-base sm:text-lg font-extrabold text-emerald-800">${formatarMoedaBRL(totalAmil)}</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="selecionarPlanoContratacao('amil')"
+                                class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition"
+                            >
+                                Contrate
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controles próprios da Amil -->
+                    <div class="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-slate-50/80 rounded-xl p-2.5">
+                        <div class="inline-flex rounded-lg bg-white border border-slate-300 p-0.5 self-start">
+                            <button
+                                type="button"
+                                onclick="atualizarOpcaoCardPlano('amil', 'coparticipacao', 'parcial')"
+                                class="px-2.5 py-1 rounded-md text-[11px] font-extrabold transition ${opAmil.coparticipacao === 'parcial' ? 'bg-blue-700 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                            >
+                                Copart. Parcial
+                            </button>
+                            <button
+                                type="button"
+                                onclick="atualizarOpcaoCardPlano('amil', 'coparticipacao', 'total')"
+                                class="px-2.5 py-1 rounded-md text-[11px] font-extrabold transition ${opAmil.coparticipacao === 'total' ? 'bg-blue-700 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                            >
+                                Copart. Total
+                            </button>
+                        </div>
+
+                        <select
+                            onchange="atualizarOpcaoCardPlano('amil', 'linha', this.value)"
+                            class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                        >
+                            ${opcoesSelectAmil}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- CARD 3: SULAMÉRICA PR (COM COPARTICIPAÇÃO) -->
+                <div class="bg-white border-2 border-orange-200 hover:border-orange-400 rounded-2xl p-4 shadow-2xs transition space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-sm font-extrabold text-slate-900">SulAmérica (PR)</span>
+                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900">
+                                    Com coparticipação
+                                </span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                                    ${rotuloGrupoSul}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600">${sulVidas[0].planoNome} • Abrangência Nacional</p>
+                            <p class="text-[11px] text-emerald-700 font-semibold">
+                                <i class="fa-solid fa-shield-check mr-1"></i> Aproveitamento de carência
+                            </p>
+                        </div>
+
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-100 shrink-0">
+                            <div class="text-left sm:text-right">
+                                <span class="block text-[10px] uppercase font-bold text-slate-400">Valor / mês</span>
+                                <span class="text-base sm:text-lg font-extrabold text-emerald-800">${formatarMoedaBRL(totalSulAmerica)}</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="selecionarPlanoContratacao('sulamerica_pr')"
+                                class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition"
+                            >
+                                Contrate
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controles próprios da SulAmérica PR -->
+                    <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/80 rounded-xl p-2.5">
+                        <span class="text-[11px] font-bold text-slate-600">Plano Adesão Trad.23:</span>
+                        <select
+                            onchange="atualizarOpcaoCardPlano('sulamerica', 'linha', this.value)"
+                            class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800 focus:ring-2 focus:ring-orange-500 focus:outline-none"
+                        >
+                            <option value="especial100" ${opSul.linha === 'especial100' ? 'selected' : ''}>Especial 100 • Nacional</option>
+                            <option value="executivoPleno" ${opSul.linha === 'executivoPleno' ? 'selected' : ''}>Executivo Pleno • Nacional</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+
+            resultadoBox.classList.remove('hidden');
+        }
+
+        function selecionarPlanoContratacao(planoId) {
+            const plano = estadoCotacaoAtual.ultimaCotacao.find(item => item.id === planoId);
+            if (!plano) return;
+
+            const box = document.getElementById('box-contratar-plano-escolhido');
+            const detalhes = document.getElementById('detalhes-plano-selecionado');
+            const btnWhats = document.getElementById('btn-enviar-proposta-whats');
+
+            const idadeTitular = document.getElementById('saude-idade-titular').value || '-';
+            const cep = document.getElementById('saude-cep').value || '-';
+            const uf = estadoCotacaoAtual.uf || 'PR';
+            const aproveitarCarencia = document.getElementById('saude-possui-plano-anterior').checked ? 'Sim' : 'Não';
+            const totalVidas = 1 + estadoCotacaoAtual.dependentes.length;
+
+            detalhes.innerHTML = `
+                <p><strong>Operadora:</strong> ${plano.operadora} (${plano.coparticipacaoLabel})</p>
+                <p><strong>Plano:</strong> ${plano.linha}</p>
+                <p><strong>Valor Estimado:</strong> ${formatarMoedaBRL(plano.valorEstimado)} / mês (${totalVidas} ${totalVidas === 1 ? 'vida' : 'vidas'})</p>
+                <p><strong>Titular:</strong> ${idadeTitular} anos • <strong>CEP/UF:</strong> ${cep} (${uf})</p>
+                <p><strong>Aproveitar carência anterior:</strong> ${aproveitarCarencia}</p>
+            `;
+
+            const mensagem = [
+                `Olá! Vim pelo portal do SINDIFAZ (MedQualiVida) e quero contratar o plano de saúde:`,
+                `• Operadora: ${plano.operadora} (${plano.coparticipacaoLabel})`,
+                `• Plano: ${plano.linha}`,
+                `• Estimativa: ${formatarMoedaBRL(plano.valorEstimado)}/mês`,
+                `• Idade do titular: ${idadeTitular} anos`,
+                `• Dependentes: ${estadoCotacaoAtual.dependentes.length}`,
+                `• CEP/UF: ${cep} (${uf})`,
+                `• Aproveitar carência anterior: ${aproveitarCarencia}`
+            ].join('\n');
+
+            btnWhats.onclick = () => abrirWhatsApp(null, mensagem);
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function abrirComparativoPlanos() {
+            const modal = document.getElementById('modal-comparar-planos');
+            const conteudo = document.getElementById('conteudo-comparativo-planos');
+            const cotacoes = estadoCotacaoAtual.ultimaCotacao;
+
+            if (!cotacoes || cotacoes.length === 0) {
+                conteudo.innerHTML = '<p class="text-slate-600">Preencha sua idade para visualizar os valores comparativos entre MedSênior, Amil e SulAmérica.</p>';
+                modal.classList.remove('hidden');
+                return;
+            }
+
+            conteudo.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse text-left">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                                <th class="p-3 font-extrabold">Critério</th>
+                                ${cotacoes.map(c => `<th class="p-3 font-extrabold text-emerald-950">${c.operadora}</th>`).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-3 font-bold text-slate-600">Estimativa Mensal</td>
+                                ${cotacoes.map(c => `<td class="p-3 font-extrabold text-emerald-800">${formatarMoedaBRL(c.valorEstimado)}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-slate-600">Coparticipação</td>
+                                ${cotacoes.map(c => `<td class="p-3 font-semibold">${c.coparticipacaoLabel}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-slate-600">Plano / Registro ANS</td>
+                                ${cotacoes.map(c => `<td class="p-3">${c.linha}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-slate-600">Acomodação</td>
+                                ${cotacoes.map(c => `<td class="p-3">${c.acomodacao}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-slate-600">Abrangência</td>
+                                ${cotacoes.map(c => `<td class="p-3">${c.abrangencia}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-slate-600">Carências</td>
+                                ${cotacoes.map(c => `<td class="p-3">${c.carencia}</td>`).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function fecharComparativoPlanos() {
+            document.getElementById('modal-comparar-planos').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // SUBMISSÃO DO FORMULÁRIO DE TELEMEDICINA - SINDIFAZ
+        // =====================================================================
+        async function submitForm(event) {
+            event.preventDefault();
+
+            const isAssociado = document.getElementById('associado_sim').checked;
+            if (!isAssociado && !querContratarSemFiliacao) return;
+
+            const pagamentoSelecionado = isAssociado
+                ? document.querySelector('input[name="formaPagamentoAssociado"]:checked')
+                : null;
+
+            const formData = {
+                sindicato: 'SINDIFAZ',
+                subdominioDaClinica: isAssociado ? 'Associado ao SINDIFAZ' : 'SINDIFAZ Não associado (R$ 19,90/mês)',
+                souAssociado: isAssociado ? 'Sim' : 'Não',
+                tipoContratacao: isAssociado ? 'Associado SINDIFAZ' : 'Sem filiação (R$ 19,90/mês)',
+                matriculaSSPAD: 'N/A',
+                matriculaSindicato: 'N/A',
+                formaPagamentoAssociado: isAssociado && pagamentoSelecionado ? pagamentoSelecionado.value : 'N/A',
+                autorizacaoDescontoFolha: isAssociado && pagamentoSelecionado && pagamentoSelecionado.value === 'Desconto em folha' ? 'Sim' : 'Não',
+                nome: document.getElementById('nome').value.trim(),
+                sobrenome: document.getElementById('sobrenome').value.trim(),
+                cpf: document.getElementById('cpf').value.trim(),
+                dataNascimento: document.getElementById('dataNascimento').value,
+                sexo: document.getElementById('sexo').value,
+                email: document.getElementById('email').value.trim(),
+                whatsapp: document.getElementById('whatsapp').value.trim(),
+                cep: document.getElementById('cep').value.trim(),
+                endereco: document.getElementById('endereco').value.trim(),
+                numero: document.getElementById('numero').value.trim(),
+                complemento: document.getElementById('complemento').value.trim(),
+                bairro: document.getElementById('bairro').value.trim(),
+                cidade: document.getElementById('cidade').value.trim(),
+                estado: document.getElementById('estado').value.trim(),
+                dataCadastro: new Date().toISOString()
+            };
+
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
+            btnText.textContent = 'Enviando...';
+            btnSpinner.classList.remove('hidden');
+
+            if (CONFIG.webhookUrl) {
+                try {
+                    await fetch(CONFIG.webhookUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                } catch (e) {
+                    console.error('Erro ao enviar webhook:', e);
+                }
+            }
+
+            setTimeout(() => {
+                btnText.textContent = 'Enviar Cadastro';
+                btnSpinner.classList.add('hidden');
+                abrirTela('screen-success');
+            }, 1000);
+        }
+
+        renderizarDependentesCotacao();
+    </script>
+</body>
+</html>
